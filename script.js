@@ -67,16 +67,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelector(".nav-links");
 
   if (toggle && navLinks) {
-    toggle.addEventListener("click", () => {
+    function closeMenu() {
+      navLinks.classList.remove("active");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
       const isOpen = navLinks.classList.toggle("active");
       toggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("active") && !navLinks.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("active")) {
+        closeMenu();
+      }
     });
   }
 
@@ -132,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
   ========================== */
   const mapaContainer = document.getElementById("mapa-container");
   const infoBox = document.getElementById("estado-info");
+  const estadoCta = document.getElementById("estado-cta");
 
   if (mapaContainer && infoBox) {
     fetch("brazil.svg")
@@ -153,32 +169,53 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const estados = mapaContainer.querySelectorAll("path");
+        let estadoFixado = null;
+
+        function aplicarEstado(el) {
+          estados.forEach((e) => {
+            e.classList.remove("estado-ativo");
+            e.classList.add("estado-inativo");
+          });
+
+          el.classList.remove("estado-inativo");
+          el.classList.add("estado-ativo");
+
+          const nome = el.getAttribute("title") || el.id || "Estado";
+          const sigla = el.id ? el.id.replace("BR-", "") : "";
+          const label = sigla ? `${nome} (${sigla})` : nome;
+
+          infoBox.textContent = label;
+
+          if (estadoCta) {
+            const msg = encodeURIComponent(`Olá, equipe JC Topografia! Gostaria de solicitar um orçamento para atendimento em ${label}.`);
+            estadoCta.href = `https://wa.me/5535998248013?text=${msg}`;
+            estadoCta.textContent = `Solicitar atendimento em ${sigla || nome} →`;
+            estadoCta.classList.remove("is-hidden");
+          }
+        }
 
         function resetEstados() {
+          if (estadoFixado) {
+            aplicarEstado(estadoFixado);
+            return;
+          }
           estados.forEach((e) => {
             e.classList.remove("estado-ativo", "estado-inativo");
           });
-          infoBox.textContent = "Passe o mouse ou toque no mapa";
+          infoBox.textContent = "Toque ou passe o mouse no mapa";
+          if (estadoCta) {
+            estadoCta.classList.add("is-hidden");
+          }
         }
 
         estados.forEach((estado) => {
-          function ativar() {
-            estados.forEach((e) => {
-              e.classList.remove("estado-ativo");
-              e.classList.add("estado-inativo");
-            });
-
-            this.classList.remove("estado-inativo");
-            this.classList.add("estado-ativo");
-
-            const nome = this.getAttribute("title") || this.id || "Estado";
-            const sigla = this.id ? this.id.replace("BR-", "") : "";
-
-            infoBox.textContent = sigla ? `${nome} (${sigla})` : nome;
-          }
-
-          estado.addEventListener("mouseenter", ativar);
-          estado.addEventListener("click", ativar);
+          estado.addEventListener("mouseenter", function () {
+            aplicarEstado(this);
+          });
+          estado.addEventListener("click", function () {
+            estadoFixado = this;
+            aplicarEstado(this);
+          });
         });
 
         if (svgElement) {
@@ -201,26 +238,33 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
 
       const nome = document.getElementById("nome").value.trim();
-      const servico = document.getElementById("servico").value.trim();
       const cidade = document.getElementById("cidade").value.trim();
+      const tipoImovel = document.getElementById("tipo-imovel")?.value.trim() || "";
+      const areaAprox = document.getElementById("area-aprox")?.value.trim() || "";
+      const servico = document.getElementById("servico").value.trim();
+      const documentacao = document.getElementById("documentacao")?.value.trim() || "";
       const mensagem = document.getElementById("mensagem").value.trim();
 
-      let texto = `Olá, equipe JC Topografia e Meio Ambiente!%0A`;
-      texto += `*Nome:* ${encodeURIComponent(nome)}%0A`;
-      texto += `*Serviço:* ${encodeURIComponent(servico)}%0A`;
-      texto += `*Cidade/UF:* ${encodeURIComponent(cidade)}`;
-      if (mensagem) {
-        texto += `%0A*Detalhes:* ${encodeURIComponent(mensagem)}`;
-      }
+      const linhas = [
+        "Olá, equipe JC Topografia e Meio Ambiente! Gostaria de um orçamento:",
+        `*Nome:* ${nome}`,
+        `*Cidade/UF:* ${cidade}`,
+      ];
 
-      const url = `https://wa.me/5535998248013?text=${texto}`;
+      if (tipoImovel) linhas.push(`*Tipo de imóvel:* ${tipoImovel}`);
+      linhas.push(`*Serviço:* ${servico}`);
+      if (areaAprox) linhas.push(`*Área aproximada:* ${areaAprox}`);
+      if (documentacao) linhas.push(`*Documentação:* ${documentacao}`);
+      if (mensagem) linhas.push(`*Detalhes:* ${mensagem}`);
+
+      const url = `https://wa.me/5535998248013?text=${encodeURIComponent(linhas.join("\n"))}`;
 
       if (overlay) {
         overlay.classList.add("active");
         setTimeout(() => {
           overlay.classList.remove("active");
           window.open(url, "_blank", "noopener");
-        }, 700);
+        }, 500);
       } else {
         window.open(url, "_blank", "noopener");
       }

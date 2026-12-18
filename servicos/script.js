@@ -1,67 +1,78 @@
-const track = document.querySelector('.carousel-track');
-const nextBtn = document.querySelector('.next');
-const prevBtn = document.querySelector('.prev');
+document.addEventListener("DOMContentLoaded", function () {
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
 
-let cards = Array.from(document.querySelectorAll('.servico-card'));
-let cardWidth;
-let index = 1;
+  const header = document.querySelector("header");
+  const toggle = document.getElementById("menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-function getCardWidth() {
-  const style = window.getComputedStyle(track);
-  const gap = parseInt(style.gap) || 0;
-  return cards[0].offsetWidth + gap;
-}
+  if (toggle && navLinks) {
+    function closeMenu() {
+      navLinks.classList.remove("active");
+      toggle.setAttribute("aria-expanded", "false");
+    }
 
-function setupCarousel() {
-  const firstClone = cards[0].cloneNode(true);
-  const lastClone = cards[cards.length - 1].cloneNode(true);
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle("active");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-  track.appendChild(firstClone);
-  track.insertBefore(lastClone, track.firstChild);
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
 
-  cards = Array.from(document.querySelectorAll('.servico-card'));
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("active") && !navLinks.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
 
-  cardWidth = getCardWidth();
-
-  track.style.transform = `translateX(-${cardWidth}px)`;
-}
-
-function moveToIndex() {
-  track.style.transition = "transform 0.5s ease";
-  track.style.transform = `translateX(-${index * cardWidth}px)`;
-}
-
-function moveNext() {
-  index++;
-  moveToIndex();
-}
-
-function movePrev() {
-  index--;
-  moveToIndex();
-}
-
-track.addEventListener("transitionend", () => {
-  if (cards[index].isSameNode(cards[cards.length - 1])) {
-    track.style.transition = "none";
-    index = 1;
-    track.style.transform = `translateX(-${cardWidth}px)`;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("active")) {
+        closeMenu();
+      }
+    });
   }
 
-  if (cards[index].isSameNode(cards[0])) {
-    track.style.transition = "none";
-    index = cards.length - 2;
-    track.style.transform = `translateX(-${index * cardWidth}px)`;
+  function smoothScrollTo(targetY, duration = 650) {
+    const startY = window.scrollY || window.pageYOffset;
+    const distance = targetY - startY;
+    let startTime = null;
+    document.documentElement.style.scrollBehavior = "auto";
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(currentTime) {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        document.documentElement.style.scrollBehavior = "";
+      }
+    }
+
+    requestAnimationFrame(step);
   }
-});
 
-nextBtn.addEventListener("click", moveNext);
-prevBtn.addEventListener("click", movePrev);
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const targetId = this.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
 
-window.addEventListener("load", setupCarousel);
-
-window.addEventListener("resize", () => {
-  cardWidth = getCardWidth();
-  track.style.transition = "none";
-  track.style.transform = `translateX(-${index * cardWidth}px)`;
+      e.preventDefault();
+      const headerHeight = header ? header.offsetHeight : 0;
+      const top = Math.max(
+        0,
+        targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - headerHeight - 8
+      );
+      smoothScrollTo(top, 650);
+    });
+  });
 });
