@@ -75,4 +75,35 @@ document.addEventListener("DOMContentLoaded", function () {
       smoothScrollTo(top, 650);
     });
   });
+
+  const cookieBanner = document.getElementById("cookie-banner");
+  const cookieAccept = document.getElementById("cookie-accept");
+  const openCookiePrefs = document.getElementById("open-cookie-prefs");
+  const COOKIE_KEY = "jc_cookie_pref";
+
+  if (cookieBanner) {
+    try {
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        cookieBanner.classList.remove("is-hidden");
+      }
+    } catch (_) {
+      cookieBanner.classList.remove("is-hidden");
+    }
+
+    if (cookieAccept) {
+      cookieAccept.addEventListener("click", () => {
+        try {
+          localStorage.setItem(COOKIE_KEY, "essentials_accepted");
+        } catch (_) {}
+        cookieBanner.classList.add("is-hidden");
+      });
+    }
+
+    if (openCookiePrefs) {
+      openCookiePrefs.addEventListener("click", () => {
+        cookieBanner.classList.remove("is-hidden");
+        if (cookieAccept) cookieAccept.focus();
+      });
+    }
+  }
 });

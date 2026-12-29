@@ -209,12 +209,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         estados.forEach((estado) => {
+          const nome = estado.getAttribute("title") || estado.id || "Estado";
+          const sigla = estado.id ? estado.id.replace("BR-", "") : "";
+          estado.setAttribute("tabindex", "0");
+          estado.setAttribute("role", "button");
+          estado.setAttribute("aria-label", sigla ? `Selecionar ${nome} (${sigla})` : `Selecionar ${nome}`);
+
           estado.addEventListener("mouseenter", function () {
+            aplicarEstado(this);
+          });
+          estado.addEventListener("focus", function () {
             aplicarEstado(this);
           });
           estado.addEventListener("click", function () {
             estadoFixado = this;
             aplicarEstado(this);
+          });
+          estado.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              estadoFixado = this;
+              aplicarEstado(this);
+            }
           });
         });
 
@@ -236,6 +252,12 @@ document.addEventListener("DOMContentLoaded", function () {
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+
+      const consent = document.getElementById("consentimento-lgpd");
+      if (consent && !consent.checked) {
+        consent.focus();
+        return;
+      }
 
       const nome = document.getElementById("nome").value.trim();
       const cidade = document.getElementById("cidade").value.trim();
@@ -263,11 +285,45 @@ document.addEventListener("DOMContentLoaded", function () {
         overlay.classList.add("active");
         setTimeout(() => {
           overlay.classList.remove("active");
-          window.open(url, "_blank", "noopener");
+          window.open(url, "_blank", "noopener,noreferrer");
         }, 500);
       } else {
-        window.open(url, "_blank", "noopener");
+        window.open(url, "_blank", "noopener,noreferrer");
       }
     });
+  }
+
+  /* =========================
+     AVISO DE COOKIES (ESSENCIAIS)
+  ========================== */
+  const cookieBanner = document.getElementById("cookie-banner");
+  const cookieAccept = document.getElementById("cookie-accept");
+  const openCookiePrefs = document.getElementById("open-cookie-prefs");
+  const COOKIE_KEY = "jc_cookie_pref";
+
+  if (cookieBanner) {
+    try {
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        cookieBanner.classList.remove("is-hidden");
+      }
+    } catch (_) {
+      cookieBanner.classList.remove("is-hidden");
+    }
+
+    if (cookieAccept) {
+      cookieAccept.addEventListener("click", () => {
+        try {
+          localStorage.setItem(COOKIE_KEY, "essentials_accepted");
+        } catch (_) {}
+        cookieBanner.classList.add("is-hidden");
+      });
+    }
+
+    if (openCookiePrefs) {
+      openCookiePrefs.addEventListener("click", () => {
+        cookieBanner.classList.remove("is-hidden");
+        if (cookieAccept) cookieAccept.focus();
+      });
+    }
   }
 });

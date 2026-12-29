@@ -7,10 +7,11 @@
   --forest-hover: #10422d;
   --amber: #d4942a;
   --amber-hover: #bc7f1b;
-  --whatsapp: #19a44b;
-  --whatsapp-hover: #14853c;
+  --amber-text: #8a5a08;
+  --whatsapp: #117a37;
+  --whatsapp-hover: #0d612b;
   --text: #141e19;
-  --text-muted: #4b5951;
+  --text-muted: #45524b;
   --border: #d7dfd9;
   --border-dark: rgba(255, 255, 255, 0.14);
 }
@@ -33,6 +34,35 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+#mapa-container path:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--amber);
+  color: #1c1404;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  z-index: 2000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 6px;
 }
 
 h1, h2, h3, h4 {
@@ -222,7 +252,7 @@ header {
 .spec-row small {
   display: block;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.86);
   margin-top: 0.15rem;
 }
 
@@ -391,7 +421,7 @@ header {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--amber-hover);
+  color: var(--amber-text);
   margin-bottom: 0.65rem;
 }
 
@@ -506,7 +536,7 @@ h2 {
 }
 
 .service-item-consult .service-num {
-  color: var(--amber-hover);
+  color: var(--amber-text);
 }
 
 /* ===== NORMS SECTION ===== */
@@ -865,9 +895,40 @@ a.contact-row:hover {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  outline: none;
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
   border-color: var(--forest);
   background: #ffffff;
+}
+
+.form-privacy-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.consent-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.83rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.consent-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+.consent-group a {
+  color: var(--forest);
+  font-weight: 600;
 }
 
 /* ===== FOOTER ===== */
@@ -899,6 +960,106 @@ footer {
 
 .footer-links a:hover {
   color: var(--amber);
+}
+
+.footer-legal {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-legal-links a,
+.footer-cookie-btn {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.footer-legal-links a:hover,
+.footer-cookie-btn:hover {
+  color: var(--amber);
+}
+
+/* ===== COOKIE BANNER ===== */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  max-width: 440px;
+  background: var(--forest-dark);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  z-index: 1200;
+  font-size: 0.85rem;
+}
+
+.cookie-banner p {
+  margin-bottom: 0.85rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+.cookie-banner a {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.cookie-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cookie-btn-primary {
+  background: var(--amber);
+  color: #1c1404;
+}
+
+.cookie-btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* ===== FLOATING WHATSAPP ===== */

@@ -6,10 +6,10 @@
   --forest: #17593d;
   --amber: #d4942a;
   --amber-hover: #bc7f1b;
-  --whatsapp: #19a44b;
-  --whatsapp-hover: #14853c;
+  --whatsapp: #117a37;
+  --whatsapp-hover: #0d612b;
   --text: #141e19;
-  --text-muted: #4b5951;
+  --text-muted: #45524b;
   --border: #d7dfd9;
 }
 
@@ -30,6 +30,30 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--amber);
+  color: #1c1404;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  z-index: 2000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 6px;
 }
 
 h1, h2, h3 {
@@ -274,6 +298,65 @@ footer a {
 
 footer a:hover {
   color: var(--amber);
+}
+
+.footer-legal {
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-cookie-btn {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  max-width: 440px;
+  background: var(--forest-dark);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  z-index: 1200;
+  font-size: 0.85rem;
+}
+
+.cookie-banner p { margin-bottom: 0.8rem; color: rgba(255, 255, 255, 0.9); }
+.cookie-banner a { color: var(--amber); font-weight: 600; }
+.cookie-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cookie-btn {
+  padding: 0.5rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; border: 1px solid transparent; text-decoration: none;
+}
+.cookie-btn-primary { background: var(--amber); color: #1c1404; }
+.cookie-btn-secondary { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
+.is-hidden { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
 .whatsapp-float {
