@@ -41,10 +41,19 @@ button:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible,
-#mapa-container path:focus-visible {
+textarea:focus-visible {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
+}
+
+#mapa-container path:focus {
+  outline: none;
+}
+
+#mapa-container path:focus-visible {
+  outline: none;
+  stroke: var(--forest-dark);
+  stroke-width: 2.4;
 }
 
 .skip-link {
