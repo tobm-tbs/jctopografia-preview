@@ -30,14 +30,104 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "JC Topografia e Meio Ambiente",
-    "url": "https://jctopografiaemeioambiente.com.br",
-    "description": "Engenharia de agrimensura, levantamentos topográficos planialtimétricos, georreferenciamento INCRA/SIGEF, retificação de área NBR 17047, locação de obras e consultoria ambiental.",
-    "telephone": "+55-35-99824-8013",
-    "email": "contato@jctopografiaemeioambiente.com.br",
-    "areaServed": "BR",
-    "openingHours": "Mo-Fr 08:00-18:00"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://jctopografiaemeioambiente.com.br/#website",
+        "url": "https://jctopografiaemeioambiente.com.br/",
+        "name": "JC Topografia e Meio Ambiente",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://jctopografiaemeioambiente.com.br/#organization",
+        "name": "JC Topografia e Meio Ambiente",
+        "url": "https://jctopografiaemeioambiente.com.br/",
+        "logo": "https://jctopografiaemeioambiente.com.br/midia/fotos/logo.png",
+        "image": "https://jctopografiaemeioambiente.com.br/midia/fotos/hero-bg.webp",
+        "description": "Engenharia de agrimensura, levantamentos topográficos planialtimétricos, georreferenciamento INCRA/SIGEF, retificação de área NBR 17047, locação de obras e consultoria ambiental.",
+        "telephone": "+55-35-99824-8013",
+        "email": "contato@jctopografiaemeioambiente.com.br",
+        "areaServed": [
+          { "@type": "State", "name": "Minas Gerais" },
+          { "@type": "Country", "name": "Brasil" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "18:00"
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços de Topografia, Georreferenciamento e Meio Ambiente",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Levantamento Topográfico Planialtimétrico e Cadastral" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Georreferenciamento de Imóveis Rurais (INCRA / SIGEF)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retificação de Área Rural e Urbana (ABNT NBR 17047)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Locação e Demarcação de Obras e Lotes" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mapeamento Técnico e Geoprocessamento" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoria Ambiental e CAR (Cadastro Ambiental Rural)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Assessoria Cadastral Rural (CCIR, ITR, CNIR/CIB)" } }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quanto custa um levantamento topográfico ou georreferenciamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O valor depende da localização, tamanho da área, relevo, cobertura vegetal e finalidade (obra, cartório ou certificação SIGEF). Envie a cidade e uma breve descrição pelo WhatsApp (35) 99824-8013 para receber um orçamento rápido e sem compromisso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O Decreto 12.689/2025 adiou o georreferenciamento. Ainda preciso fazer agora?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O decreto unificou o prazo da certificação obrigatória no INCRA para 21/10/2029, mas cartórios, bancos e processos de inventário, desmembramento ou financiamento continuam exigindo levantamentos georreferenciados precisos e ART. Antecipar a regularização evita bloqueios e valoriza o imóvel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual a diferença entre levantamento georreferenciado e certificação SIGEF/INCRA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O levantamento georreferenciado é a medição em campo com GNSS RTK vinculada ao Sistema Geodésico Brasileiro, gerando planta, memorial e ART. Já a certificação SIGEF/INCRA é a validação oficial dessa poligonal na base federal do INCRA, atestando que não há sobreposição com vizinhos ou terras públicas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais documentos preciso enviar para pedir um orçamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para agilizar a análise, basta informar a cidade/estado, o objetivo (venda, usucapião, obra, CAR, retificação) e, se tiver, enviar foto ou PDF da matrícula do imóvel ou o ponto de localização no Google Maps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "As plantas e memoriais atendem às exigências dos Cartórios (NBR 17047)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Todos os nossos levantamentos para registro público — retificação de área, usucapião, unificação e desmembramento — seguem integralmente a norma ABNT NBR 17047, acompanhados de ART quitada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês atendem fora do Sul de Minas Gerais?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim! Temos forte atuação em Minas Gerais (especialmente Sul de Minas, com DDD 35) e estrutura logística para atender propriedades e empreendimentos em todo o território nacional."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
