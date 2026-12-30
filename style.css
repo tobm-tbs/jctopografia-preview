@@ -1007,8 +1007,8 @@ footer {
   color: var(--amber);
 }
 
-/* ===== COOKIE BANNER ===== */
-.cookie-banner {
+/* ===== PRIVACY / CONSENT BAR ===== */
+.jc-privacy-bar {
   position: fixed;
   left: 20px;
   bottom: 20px;
@@ -1023,24 +1023,24 @@ footer {
   font-size: 0.85rem;
 }
 
-.cookie-banner p {
+.jc-privacy-bar p {
   margin-bottom: 0.85rem;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.5;
 }
 
-.cookie-banner a {
+.jc-privacy-bar a {
   color: var(--amber);
   font-weight: 600;
 }
 
-.cookie-actions {
+.jc-privacy-actions {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.cookie-btn {
+.jc-privacy-btn {
   padding: 0.5rem 0.95rem;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -1052,15 +1052,24 @@ footer {
   align-items: center;
 }
 
-.cookie-btn-primary {
+.jc-privacy-btn-primary {
   background: var(--amber);
   color: #1c1404;
 }
 
-.cookie-btn-secondary {
+.jc-privacy-btn-secondary {
   background: transparent;
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 640px) {
+  .jc-privacy-bar {
+    left: 14px;
+    right: 14px;
+    bottom: 84px;
+    max-width: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

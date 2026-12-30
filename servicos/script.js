@@ -108,9 +108,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const cookieBanner = document.getElementById("cookie-banner");
-  const acceptAllBtn = document.getElementById("cookie-accept-all");
-  const acceptEssBtn = document.getElementById("cookie-accept-essentials");
+  const cookieBanner = document.getElementById("jc-privacy-bar");
+  const acceptAllBtn = document.getElementById("jc-consent-all");
+  const acceptEssBtn = document.getElementById("jc-consent-ess");
   const openCookiePrefs = document.getElementById("open-cookie-prefs");
 
   if (cookieBanner) {
