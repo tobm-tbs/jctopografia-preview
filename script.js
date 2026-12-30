@@ -281,6 +281,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const url = `https://wa.me/5535998248013?text=${encodeURIComponent(linhas.join("\n"))}`;
 
+      if (typeof window.jcTrackEvent === "function") {
+        window.jcTrackEvent("generate_lead", {
+          service_type: servico || "nao_informado",
+          property_type: tipoImovel || "nao_informado",
+        });
+      }
+
       if (overlay) {
         overlay.classList.add("active");
         setTimeout(() => {
@@ -294,26 +301,81 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* =========================
-     AVISO DE COOKIES (ESSENCIAIS)
+     COOKIES LGPD + GOOGLE ANALYTICS 4 (G-5BFW1T9VEN)
   ========================== */
-  const cookieBanner = document.getElementById("cookie-banner");
-  const cookieAccept = document.getElementById("cookie-accept");
-  const openCookiePrefs = document.getElementById("open-cookie-prefs");
+  const GA4_ID = "G-5BFW1T9VEN";
   const COOKIE_KEY = "jc_cookie_pref";
+  let ga4Loaded = false;
+
+  function carregarGA4() {
+    if (ga4Loaded) return;
+    ga4Loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", GA4_ID, {
+      anonymize_ip: true,
+      allow_google_signals: false,
+    });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+    document.head.appendChild(s);
+  }
+
+  window.jcTrackEvent = function (name, params) {
+    if (ga4Loaded && typeof window.gtag === "function") {
+      window.gtag("event", name, params || {});
+    }
+  };
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      window.jcTrackEvent("whatsapp_click", {
+        cta_label: (link.textContent || link.getAttribute("aria-label") || "whatsapp").trim().slice(0, 60),
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      window.jcTrackEvent("phone_click", { cta_label: "telefone_contato" });
+    });
+  });
+
+  const cookieBanner = document.getElementById("cookie-banner");
+  const acceptAllBtn = document.getElementById("cookie-accept-all");
+  const acceptEssBtn = document.getElementById("cookie-accept-essentials");
+  const openCookiePrefs = document.getElementById("open-cookie-prefs");
 
   if (cookieBanner) {
+    let pref = null;
     try {
-      if (!localStorage.getItem(COOKIE_KEY)) {
-        cookieBanner.classList.remove("is-hidden");
-      }
-    } catch (_) {
+      pref = localStorage.getItem(COOKIE_KEY);
+    } catch (_) {}
+
+    if (pref === "all") {
+      carregarGA4();
+    } else if (pref !== "essentials") {
       cookieBanner.classList.remove("is-hidden");
     }
 
-    if (cookieAccept) {
-      cookieAccept.addEventListener("click", () => {
+    if (acceptAllBtn) {
+      acceptAllBtn.addEventListener("click", () => {
         try {
-          localStorage.setItem(COOKIE_KEY, "essentials_accepted");
+          localStorage.setItem(COOKIE_KEY, "all");
+        } catch (_) {}
+        cookieBanner.classList.add("is-hidden");
+        carregarGA4();
+      });
+    }
+
+    if (acceptEssBtn) {
+      acceptEssBtn.addEventListener("click", () => {
+        try {
+          localStorage.setItem(COOKIE_KEY, "essentials");
         } catch (_) {}
         cookieBanner.classList.add("is-hidden");
       });
@@ -322,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (openCookiePrefs) {
       openCookiePrefs.addEventListener("click", () => {
         cookieBanner.classList.remove("is-hidden");
-        if (cookieAccept) cookieAccept.focus();
+        if (acceptAllBtn) acceptAllBtn.focus();
       });
     }
   }
