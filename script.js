@@ -244,6 +244,98 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* =========================
+     SELETOR INTELIGENTE DE CIDADES (PÁGINAS REGIONAIS)
+  ========================== */
+  const regSelect = document.getElementById("regiao-cidade-select");
+  const regOutraWrap = document.getElementById("regiao-cidade-outra-wrap");
+  const regOutraInput = document.getElementById("regiao-cidade-outra");
+  const regGrid = document.getElementById("regiao-selector-grid");
+  const regLabel = document.getElementById("regiao-cidade-ativa");
+  const regBtnForm = document.getElementById("regiao-btn-diagnostico");
+  const regBtnWa = document.getElementById("regiao-btn-whatsapp");
+
+  const formCidadeEl = document.getElementById("cidade");
+  const formCidadeOutraWrap = document.getElementById("cidade-outra-wrap");
+  const formCidadeOutraEl = document.getElementById("cidade-outra");
+
+  function syncFormCidadeVisibility(shouldFocus) {
+    if (!formCidadeEl || !formCidadeOutraWrap || !formCidadeOutraEl) return;
+    const isOutra = formCidadeEl.value === "__outra__";
+    formCidadeOutraWrap.classList.toggle("is-hidden", !isOutra);
+    formCidadeOutraEl.required = isOutra;
+    if (isOutra && shouldFocus) {
+      formCidadeOutraEl.focus();
+    }
+  }
+
+  if (formCidadeEl && formCidadeOutraEl) {
+    syncFormCidadeVisibility(false);
+    formCidadeEl.addEventListener("change", () => syncFormCidadeVisibility(true));
+  }
+
+  if (regSelect) {
+    const defaultRegionLabel = regSelect.getAttribute("data-region-name") || "sua região";
+
+    function getRegCidadeAtual() {
+      if (regSelect.value === "__outra__") {
+        const digitada = regOutraInput ? regOutraInput.value.trim() : "";
+        return digitada || "";
+      }
+      return regSelect.value;
+    }
+
+    function updateRegUI(fromSelectChange) {
+      const isOutra = regSelect.value === "__outra__";
+      if (regOutraWrap) regOutraWrap.classList.toggle("is-hidden", !isOutra);
+      if (regGrid) regGrid.classList.toggle("is-single", !isOutra);
+      if (isOutra && fromSelectChange && regOutraInput) {
+        regOutraInput.focus();
+      }
+
+      const cidadeAtual = getRegCidadeAtual();
+      const exibicao = cidadeAtual || defaultRegionLabel;
+
+      if (regLabel) {
+        regLabel.textContent = cidadeAtual || "Digite sua cidade acima";
+      }
+
+      if (regBtnWa) {
+        const msg = encodeURIComponent(
+          `Olá, equipe JC Topografia! Preciso de um orçamento para um imóvel em ${exibicao}.`
+        );
+        regBtnWa.href = `https://wa.me/5535998248013?text=${msg}`;
+      }
+
+      // Sincroniza com o formulário de diagnóstico abaixo
+      if (formCidadeEl && formCidadeEl.tagName === "SELECT") {
+        if (isOutra) {
+          formCidadeEl.value = "__outra__";
+          syncFormCidadeVisibility(false);
+          if (formCidadeOutraEl) formCidadeOutraEl.value = cidadeAtual;
+        } else {
+          const exists = Array.from(formCidadeEl.options).some((opt) => opt.value === regSelect.value);
+          if (exists) {
+            formCidadeEl.value = regSelect.value;
+            syncFormCidadeVisibility(false);
+          }
+        }
+      }
+    }
+
+    updateRegUI(false);
+    regSelect.addEventListener("change", () => updateRegUI(true));
+    if (regOutraInput) {
+      regOutraInput.addEventListener("input", () => updateRegUI(false));
+    }
+
+    if (regBtnForm) {
+      regBtnForm.addEventListener("click", () => {
+        updateRegUI(false);
+      });
+    }
+  }
+
+  /* =========================
      FORMULÁRIO -> WHATSAPP
   ========================== */
   const form = document.getElementById("whatsapp-form");
@@ -260,7 +352,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const nome = document.getElementById("nome").value.trim();
-      const cidade = document.getElementById("cidade").value.trim();
+      let cidade = document.getElementById("cidade").value.trim();
+      if (cidade === "__outra__") {
+        cidade = formCidadeOutraEl ? formCidadeOutraEl.value.trim() : "";
+        if (!cidade) {
+          if (formCidadeOutraEl) formCidadeOutraEl.focus();
+          return;
+        }
+      }
       const tipoImovel = document.getElementById("tipo-imovel")?.value.trim() || "";
       const areaAprox = document.getElementById("area-aprox")?.value.trim() || "";
       const servico = document.getElementById("servico").value.trim();

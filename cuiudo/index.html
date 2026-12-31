@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Páginas — JC Topografia e Meio Ambiente</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <style>
+    .hub-hero {
+      background: var(--forest-dark);
+      color: #ffffff;
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hub-hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      margin-bottom: 0.6rem;
+    }
+    .hub-hero p {
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+    .hub-section {
+      padding: 2.75rem 0;
+    }
+    .hub-section + .hub-section {
+      padding-top: 0;
+    }
+    .hub-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hub-group-head h2 {
+      font-size: 1.35rem;
+    }
+    .hub-count {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--forest);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .hub-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hub-card:hover {
+      border-color: var(--forest);
+      transform: translateY(-2px);
+    }
+    .hub-card-featured {
+      border-left: 4px solid var(--amber);
+    }
+    .hub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hub-badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-tinted);
+      color: var(--forest);
+    }
+    .hub-badge-amber {
+      background: rgba(212, 148, 42, 0.16);
+      color: var(--amber-text);
+    }
+    .hub-path {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+    .hub-card h3 {
+      font-size: 1.15rem;
+      color: var(--forest-dark);
+    }
+    .hub-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+    .hub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.45rem;
+    }
+    .btn-copy {
+      background: var(--bg);
+      color: var(--forest-dark);
+      border: 1px solid var(--border);
+    }
+    .btn-copy:hover {
+      border-color: var(--forest);
+      background: var(--surface-tinted);
+    }
+    .btn-copy.copied {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+    .hub-note {
+      background: var(--surface-tinted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 1.25rem;
+    }
+    .hub-note strong {
+      color: var(--forest-dark);
+    }
+    @media (max-width: 960px) {
+      .hub-grid,
+      .hub-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-container">
+    <a href="../index.html" class="logo" aria-label="JC Topografia e Meio Ambiente - Início">
+      <img src="../midia/fotos/logo.png" alt="JC Topografia e Meio Ambiente">
+    </a>
+    <a href="../index.html" class="btn btn-amber btn-sm">Ir para o Site Principal</a>
+  </div>
+</header>
+
+<main>
+  <section class="hub-hero">
+    <div class="container">
+      <p class="mono-kicker light">PAINEL DE ACESSO RÁPIDO • EQUIPE JC</p>
+      <h1>Central de Páginas &amp; <span class="title-highlight">Regiões</span></h1>
+      <p>
+        Atalho interno para abrir, revisar e copiar os links das páginas regionais (anúncios, rádio e WhatsApp) e das demais páginas do site. Esta página é oculta para o Google (<code>noindex</code>).
+      </p>
+    </div>
+  </section>
+
+  <!-- PÁGINAS REGIONAIS -->
+  <section class="hub-section">
+    <div class="container">
+      <div class="hub-group-head">
+        <h2>Páginas Regionais (Anúncios, Rádio &amp; Links Diretos)</h2>
+        <span class="hub-count">2 REGIÕES ATIVAS</span>
+      </div>
+
+      <div class="hub-grid">
+        <article class="hub-card hub-card-featured">
+          <div class="hub-card-top">
+            <span class="hub-badge hub-badge-amber">REGIONAL • CAMPO DAS VERTENTES</span>
+            <span class="hub-path">/sao-tiago/</span>
+          </div>
+          <h3>São Tiago e Região</h3>
+          <p>
+            Landing page dedicada para São Tiago e 10 cidades vizinhas (com caixa seletora de cidades + opção digitar outra, formulário de diagnóstico e links de WhatsApp direcionados).
+          </p>
+          <div class="hub-actions">
+            <a href="../sao-tiago/" class="btn btn-dark btn-sm">Abrir página →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/sao-tiago/">Copiar link</button>
+          </div>
+        </article>
+
+        <article class="hub-card hub-card-featured">
+          <div class="hub-card-top">
+            <span class="hub-badge hub-badge-amber">REGIONAL • SUL DE MINAS</span>
+            <span class="hub-path">/carmo-da-cachoeira/</span>
+          </div>
+          <h3>Carmo da Cachoeira e Região</h3>
+          <p>
+            Landing page dedicada para Carmo da Cachoeira, Varginha, Lavras, Três Corações, Nepomuceno, Três Pontas e entorno (com seletor inteligente de cidades e diagnóstico direto no WhatsApp).
+          </p>
+          <div class="hub-actions">
+            <a href="../carmo-da-cachoeira/" class="btn btn-dark btn-sm">Abrir página →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/carmo-da-cachoeira/">Copiar link</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="hub-note">
+        <strong>Próximas regiões / necessidades específicas:</strong> conforme definirmos novas cidades ou focos por região (ex.: rural, urbano, loteamentos ou ambiental), basta adicionar aqui para ficar sempre a 1 clique.
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINAS PRINCIPAIS -->
+  <section class="hub-section">
+    <div class="container">
+      <div class="hub-group-head">
+        <h2>Páginas Principais do Site</h2>
+        <span class="hub-count">2 PÁGINAS</span>
+      </div>
+
+      <div class="hub-grid">
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">INSTITUCIONAL • BRASIL</span>
+            <span class="hub-path">/</span>
+          </div>
+          <h3>Página Inicial (Site Principal)</h3>
+          <p>
+            Apresentação nacional da JC Topografia e Meio Ambiente, mapa interativo dos 27 estados, normas (CREA, INCRA, NBR 17047), FAQ e formulário qualificador.
+          </p>
+          <div class="hub-actions">
+            <a href="../index.html" class="btn btn-dark btn-sm">Abrir página →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/">Copiar link</button>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">CATÁLOGO TÉCNICO</span>
+            <span class="hub-path">/servicos/</span>
+          </div>
+          <h3>Catálogo Detalhado de Serviços</h3>
+          <p>
+            Detalhamento técnico dos 7 serviços da JC (entregáveis, normas aplicáveis e botão de orçamento individual por serviço).
+          </p>
+          <div class="hub-actions">
+            <a href="../servicos/" class="btn btn-dark btn-sm">Abrir página →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/servicos/">Copiar link</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINAS LEGAIS E TÉCNICAS -->
+  <section class="hub-section">
+    <div class="container">
+      <div class="hub-group-head">
+        <h2>Páginas Legais &amp; Arquivos Técnicos (SEO)</h2>
+        <span class="hub-count">6 ROTAS</span>
+      </div>
+
+      <div class="hub-grid hub-grid-3">
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">LGPD</span>
+            <span class="hub-path">/legal/privacidade</span>
+          </div>
+          <h3>Política de Privacidade</h3>
+          <p>Tratamento de dados, WhatsApp e direitos do titular (LGPD).</p>
+          <div class="hub-actions">
+            <a href="../legal/privacidade.html" class="btn btn-dark btn-sm">Abrir →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/legal/privacidade">Copiar</button>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">JURÍDICO</span>
+            <span class="hub-path">/legal/termos</span>
+          </div>
+          <h3>Termos de Uso</h3>
+          <p>Regras de uso do site, caráter informativo e contratação formal com ART.</p>
+          <div class="hub-actions">
+            <a href="../legal/termos.html" class="btn btn-dark btn-sm">Abrir →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/legal/termos">Copiar</button>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">LGPD</span>
+            <span class="hub-path">/legal/cookies</span>
+          </div>
+          <h3>Política de Cookies</h3>
+          <p>Cookies essenciais Cloudflare e Google Analytics 4 sob consentimento.</p>
+          <div class="hub-actions">
+            <a href="../legal/cookies.html" class="btn btn-dark btn-sm">Abrir →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/legal/cookies">Copiar</button>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">ERRO</span>
+            <span class="hub-path">/404.html</span>
+          </div>
+          <h3>Página 404</h3>
+          <p>Tela exibida quando alguém digita um endereço inexistente no site.</p>
+          <div class="hub-actions">
+            <a href="../404.html" class="btn btn-dark btn-sm">Abrir →</a>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">SEO</span>
+            <span class="hub-path">/sitemap.xml</span>
+          </div>
+          <h3>Mapa do Site (Sitemap)</h3>
+          <p>Lista oficial de páginas enviadas para o Google e Bing indexarem.</p>
+          <div class="hub-actions">
+            <a href="../sitemap.xml" class="btn btn-dark btn-sm">Abrir →</a>
+            <button type="button" class="btn btn-copy btn-sm" data-copy-path="/sitemap.xml">Copiar</button>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-badge">SEO</span>
+            <span class="hub-path">/robots.txt</span>
+          </div>
+          <h3>Regras de Robôs (Robots)</h3>
+          <p>Instruções de rastreamento para buscadores (bloqueia <code>/cuiudo/</code>).</p>
+          <div class="hub-actions">
+            <a href="../robots.txt" class="btn btn-dark btn-sm">Abrir →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p>© <span id="year"></span> JC Topografia e Meio Ambiente • Painel Interno de Acesso Rápido</p>
+      <p class="footer-links">
+        <a href="../index.html">Site Principal</a>
+        <a href="../sao-tiago/">São Tiago</a>
+        <a href="../carmo-da-cachoeira/">Carmo da Cachoeira</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const BASE_PUBLIC = "https://jctopografiaemeioambiente.com.br";
+  document.querySelectorAll("[data-copy-path]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const path = btn.getAttribute("data-copy-path") || "/";
+      const fullUrl = BASE_PUBLIC + path;
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        btn.textContent = "Link copiado!";
+        btn.classList.add("copied");
+      } catch (_) {
+        window.prompt("Copie o link abaixo:", fullUrl);
+      }
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, 1800);
+    });
+  });
+</script>
+</body>
+</html>

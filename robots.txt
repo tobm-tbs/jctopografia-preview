@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /cuiudo/
 
 Sitemap: https://jctopografiaemeioambiente.com.br/sitemap.xml

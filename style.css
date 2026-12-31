@@ -336,6 +336,105 @@ header {
   display: none !important;
 }
 
+.title-highlight {
+  color: var(--amber);
+  border-bottom: 3px solid rgba(212, 148, 42, 0.45);
+  padding-bottom: 0.04em;
+}
+
+/* ===== REGIONAL CITY SELECTOR ===== */
+.region-selector-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.75rem;
+}
+
+.region-selector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  align-items: end;
+}
+
+.region-selector-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.region-selector-card label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.45rem;
+}
+
+.region-selector-card select,
+.region-selector-card input[type="text"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c9d3cc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--forest-dark);
+  background: var(--bg);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.region-selector-card select:focus,
+.region-selector-card input[type="text"]:focus {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+  border-color: var(--forest);
+  background: #ffffff;
+}
+
+.region-selector-footer {
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.region-selected-status {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.region-selected-status strong {
+  color: var(--forest-dark);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.region-selector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cidade-outra-wrap {
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 768px) {
+  .region-selector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .region-selector-card {
+    padding: 1.35rem;
+  }
+}
+
 /* ===== TRUST STRIP ===== */
 .trust-strip {
   background: #102e20;

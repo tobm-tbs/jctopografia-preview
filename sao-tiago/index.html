@@ -23,31 +23,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=2">
+  <link rel="stylesheet" href="../style.css?v=3">
   <style>
     .hero-bg {
       background: linear-gradient(95deg, rgba(12, 36, 25, 0.96) 0%, rgba(12, 36, 25, 0.85) 55%, rgba(12, 36, 25, 0.65) 100%),
                   url('../midia/fotos/hero-bg.webp') center/cover no-repeat;
-    }
-    .title-highlight {
-      color: var(--amber);
-      border-bottom: 3px solid rgba(212, 148, 42, 0.45);
-      padding-bottom: 0.04em;
-    }
-    .region-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
-    }
-    .region-pill {
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--forest-dark);
     }
   </style>
 
@@ -224,22 +204,45 @@
           <h2>Atendimento direto em São Tiago, Campo das Vertentes e todo o Brasil</h2>
         </div>
         <p class="section-lead">
-          Deslocamento ágil para fazendas, sítios, chácaras, lotes urbanos e empreendimentos em <strong>São Tiago e região</strong>:
+          Selecione sua cidade na região de <strong>São Tiago</strong> (ou digite outra cidade do Brasil) para agilizar seu orçamento:
         </p>
       </div>
 
-      <div class="region-pills">
-        <span class="region-pill">São Tiago</span>
-        <span class="region-pill">São João del-Rei</span>
-        <span class="region-pill">Oliveira</span>
-        <span class="region-pill">Bom Sucesso</span>
-        <span class="region-pill">Nazareno</span>
-        <span class="region-pill">Ritápolis</span>
-        <span class="region-pill">Resende Costa</span>
-        <span class="region-pill">Entre Rios de Minas</span>
-        <span class="region-pill">Lagoa Dourada</span>
-        <span class="region-pill">Santo Antônio do Amparo</span>
-        <span class="region-pill">Lavras e Sul de Minas</span>
+      <div class="region-selector-card">
+        <div class="region-selector-grid is-single" id="regiao-selector-grid">
+          <div>
+            <label for="regiao-cidade-select">Selecione sua cidade na região de São Tiago</label>
+            <select id="regiao-cidade-select" data-region-name="São Tiago e região">
+              <option value="São Tiago - MG" selected>São Tiago - MG</option>
+              <option value="São João del-Rei - MG">São João del-Rei - MG</option>
+              <option value="Oliveira - MG">Oliveira - MG</option>
+              <option value="Bom Sucesso - MG">Bom Sucesso - MG</option>
+              <option value="Nazareno - MG">Nazareno - MG</option>
+              <option value="Ritápolis - MG">Ritápolis - MG</option>
+              <option value="Resende Costa - MG">Resende Costa - MG</option>
+              <option value="Entre Rios de Minas - MG">Entre Rios de Minas - MG</option>
+              <option value="Lagoa Dourada - MG">Lagoa Dourada - MG</option>
+              <option value="Santo Antônio do Amparo - MG">Santo Antônio do Amparo - MG</option>
+              <option value="Lavras e Sul de Minas - MG">Lavras e Sul de Minas - MG</option>
+              <option value="__outra__">Outra cidade (digitar)...</option>
+            </select>
+          </div>
+
+          <div id="regiao-cidade-outra-wrap" class="is-hidden">
+            <label for="regiao-cidade-outra">Digite sua cidade e estado</label>
+            <input type="text" id="regiao-cidade-outra" placeholder="Ex.: Tiradentes - MG ou outra cidade do Brasil">
+          </div>
+        </div>
+
+        <div class="region-selector-footer">
+          <p class="region-selected-status">
+            Atendimento selecionado: <strong id="regiao-cidade-ativa">São Tiago - MG</strong>
+          </p>
+          <div class="region-selector-actions">
+            <a id="regiao-btn-whatsapp" href="https://wa.me/5535998248013?text=Ol%C3%A1%2C%20equipe%20JC%20Topografia!%20Preciso%20de%20um%20or%C3%A7amento%20para%20um%20im%C3%B3vel%20em%20S%C3%A3o%20Tiago%20-%20MG." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+            <a id="regiao-btn-diagnostico" href="#contato" class="btn btn-dark btn-sm">Ir para Diagnóstico →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -289,7 +292,23 @@
 
           <div class="form-group">
             <label for="cidade">Cidade / Estado do imóvel</label>
-            <input type="text" id="cidade" name="cidade" value="São Tiago - MG" placeholder="Ex.: São Tiago - MG" required>
+            <select id="cidade" name="cidade" required>
+              <option value="São Tiago - MG" selected>São Tiago - MG</option>
+              <option value="São João del-Rei - MG">São João del-Rei - MG</option>
+              <option value="Oliveira - MG">Oliveira - MG</option>
+              <option value="Bom Sucesso - MG">Bom Sucesso - MG</option>
+              <option value="Nazareno - MG">Nazareno - MG</option>
+              <option value="Ritápolis - MG">Ritápolis - MG</option>
+              <option value="Resende Costa - MG">Resende Costa - MG</option>
+              <option value="Entre Rios de Minas - MG">Entre Rios de Minas - MG</option>
+              <option value="Lagoa Dourada - MG">Lagoa Dourada - MG</option>
+              <option value="Santo Antônio do Amparo - MG">Santo Antônio do Amparo - MG</option>
+              <option value="Lavras e Sul de Minas - MG">Lavras e Sul de Minas - MG</option>
+              <option value="__outra__">Outra cidade (digitar)...</option>
+            </select>
+            <div id="cidade-outra-wrap" class="cidade-outra-wrap is-hidden">
+              <input type="text" id="cidade-outra" name="cidade-outra" placeholder="Digite sua cidade e estado (Ex.: Tiradentes - MG)">
+            </div>
           </div>
         </div>
 
@@ -412,6 +431,6 @@
   </div>
 </div>
 
-<script src="../script.js?v=2"></script>
+<script src="../script.js?v=3"></script>
 </body>
 </html>
